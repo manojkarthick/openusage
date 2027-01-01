@@ -72,3 +72,4 @@ After adapting the code and unit tests:
 | Fork version | Upstream PR / commit | Summary |
 | --- | --- | --- |
 | `v0.7.17` | `#1641` (`ee98159`), `#1676` (`e1ffa57`) | Antigravity: use `antigravity/hub/2.24.0` User-Agent, prefer `daily-cloudcode-pa` for quota summaries, and preserve sub-1% session usage |
+| Unreleased | `#1824` (`fe17d42`), `#1486` (`520caec`), `#1661` (`b3f6e79`), `#1664` (`cbb3bf7`), `#1518` (`b91d417`, Codex part) | Sparkle 2.11.1 (GHSA-gp69-q8j4-86h7), no HTTP response cache, Cursor On-demand spend from the same budget as its limit, Claude retries an offline first reset-grants read on the next refresh, Codex no longer crashes on an oversized window length |
