@@ -155,3 +155,13 @@ final class AntigravityFakeSQLite: SQLiteAccessing, @unchecked Sendable {
 
     func execute(path: String, sql: String) throws {}
 }
+
+final class Counter: @unchecked Sendable {
+    private let lock = NSLock()
+    private var value = 0
+    func next() -> Int {
+        lock.lock(); defer { lock.unlock() }
+        defer { value += 1 }
+        return value
+    }
+}

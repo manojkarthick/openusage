@@ -258,10 +258,9 @@ extension HTTPClientError: CategorizedError {
 extension AntigravityError: CategorizedError {
     var errorCategory: ErrorCategory {
         switch self {
+        case .cliNotInstalled: .notAvailable
         case .notSignedIn: .notLoggedIn
-        case .credentialStoreUnreadable: .credentialAccess
-        case .invalidCredentialData: .authInvalid
-        case .authExpired: .authExpired
+        case .invalidResponse: .decoding
         case .unavailable: .network
         }
     }
