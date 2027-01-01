@@ -101,6 +101,17 @@ final class CodexUsageMapperTests: XCTestCase {
         XCTAssertEqual(progress(mapped.lines, "Session")?.periodDurationMs, 18_000_000)
     }
 
+    func testWindowTooLongForAnIntFallsBackInsteadOfCrashing() throws {
+        let body = Data("""
+        {"rate_limit": {"primary_window": {"used_percent": 1, "reset_after_seconds": 60, "limit_window_seconds": 1e300}}}
+        """.utf8)
+        let mapped = try CodexUsageMapper.mapUsageResponse(
+            HTTPResponse(statusCode: 200, headers: [:], body: body),
+            now: Date(timeIntervalSince1970: 1_800_000_000)
+        )
+        XCTAssertEqual(progress(mapped.lines, "Session")?.periodDurationMs, CodexUsageMapper.sessionPeriodMs)
+    }
+
     func testMapsBusinessPremiumWeeklyOnlyPrimaryWindowByDuration() throws {
         let body = Data("""
         {

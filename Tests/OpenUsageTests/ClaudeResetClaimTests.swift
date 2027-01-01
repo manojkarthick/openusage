@@ -221,6 +221,44 @@ final class ClaudeResetClaimTests: XCTestCase {
         XCTAssertNotNil(provider.resetGrantsCheck?.status)
     }
 
+    func testOfflineFirstGrantsReadStaysDueForTheNextRefresh() async {
+        let offline = RateLimitSwitch()
+        offline.on = true
+        let grants = makeHTTP(claim: { _ in Self.json("{}") })
+        let http = RoutingHTTPClient { request in
+            if request.isClaudeResetGrantsCheck, offline.on { throw URLError(.notConnectedToInternet) }
+            return try await grants.send(request)
+        }
+        let provider = makeProvider(http: http)
+
+        _ = await provider.refresh()
+        XCTAssertNil(provider.resetGrantsCheck, "a read that never reached Anthropic is not the hour's check")
+
+        offline.on = false
+        let snapshot = await provider.refresh()
+        XCTAssertNotNil(provider.resetGrantsCheck?.status)
+        XCTAssertNotNil(snapshot.lines.first { $0.label == "Rate Limit Resets" })
+    }
+
+    func testFailedGrantsReadAfterAnAnswerWaitsTheHour() async {
+        let offline = RateLimitSwitch()
+        let grants = makeHTTP(claim: { _ in Self.json("{}") })
+        let http = RoutingHTTPClient { request in
+            if request.isClaudeResetGrantsCheck, offline.on { throw URLError(.notConnectedToInternet) }
+            return try await grants.send(request)
+        }
+        let provider = makeProvider(http: http)
+        _ = await provider.refresh()
+        let answered = provider.resetGrantsCheck?.checkedAt
+        XCTAssertNotNil(answered)
+
+        offline.on = true
+        provider.resetGrantsCheck?.checkedAt = .distantPast
+        _ = await provider.refresh()
+        XCTAssertNotNil(provider.resetGrantsCheck?.status, "the earlier answer is kept through an outage")
+        XCTAssertNotEqual(provider.resetGrantsCheck?.checkedAt, .distantPast, "the failure counts as the hour's check")
+    }
+
     // MARK: - Live dry run (never runs by default)
 
     /// Sends our real claim request with a grant id that matches no grant, so nothing can be spent. The

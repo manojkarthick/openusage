@@ -2,6 +2,7 @@ import Foundation
 
 /// The last reset-grants answer for one login. A failed attempt keeps the previous status and still
 /// counts as the hour's check, so an outage or 429 is retried an hour later rather than every refresh.
+/// The exception is a first read that can't connect at all, which is retried on the next refresh.
 struct ClaudeResetGrantsCheck {
     var credentialFingerprint: Data
     var checkedAt: Date
@@ -47,8 +48,14 @@ extension ClaudeProvider {
             try await checkCredentialGeneration(expectedGeneration, forceDesktopFallback: forceDesktopFallback)
             // Checked after the await: a claim during it must not get the pre-claim status put back.
             guard resetClaimEpoch == epoch else { return held }
-            AppLog.warn(LogTag.plugin("claude"), "reset grants lookup failed; retrying in an hour: \(error.localizedDescription)")
-            resetGrantsCheck = ClaudeResetGrantsCheck(
+            // A read that can't connect before the first answer, such as a Mac waking with no network,
+            // stays due for the next refresh instead of hiding the row for an hour.
+            let offlineBeforeAnswer = previous == nil && error is URLError
+            AppLog.warn(
+                LogTag.plugin("claude"),
+                "reset grants lookup failed; retrying \(offlineBeforeAnswer ? "on the next refresh" : "in an hour"): \(error.localizedDescription)"
+            )
+            resetGrantsCheck = offlineBeforeAnswer ? nil : ClaudeResetGrantsCheck(
                 credentialFingerprint: fingerprint, checkedAt: now, status: previous?.status
             )
             return held
