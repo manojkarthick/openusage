@@ -28,6 +28,14 @@ final class GeminiCarbonHydrogenPricingTests: XCTestCase {
         assertPrices(variants(of: "hydrogen", label: "Hydrogen") + tiered, as: "gemini-4-hydrogen", at: expected)
     }
 
+    func testAntigravityHeliumUsesBundledAPIRates() {
+        let expected = ModelRates(
+            inputPerMillion: 1.5, outputPerMillion: 7.5,
+            cacheWritePerMillion: 1.5, cacheReadPerMillion: 0.075
+        )
+        assertPrices(["gemini-4-helium"], as: "gemini-helium", at: expected)
+    }
+
     func testAntigravityNeonIDsAndLabelsUseBundledRates() {
         let expected = ModelRates(
             inputPerMillion: 3, outputPerMillion: 15,
@@ -35,7 +43,7 @@ final class GeminiCarbonHydrogenPricingTests: XCTestCase {
         )
         assertPrices(
             ["gemini-4-neon", "gemini-4-neon-medium", "gemini-4-neon-high",
-             "Gemini 4 Neon (Medium)", "Gemini 4 Neon (High)"],
+             "Gemini Neon (Medium)", "Gemini 4 Neon (Medium)", "Gemini 4 Neon (High)"],
             as: "gemini-4-neon", at: expected
         )
     }
