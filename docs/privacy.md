@@ -20,7 +20,7 @@ Desktop's rotating refresh token and never modifies Desktop's config, cookies, o
 ## Network requests
 
 - **Provider APIs** — the same usage calls the vendor's own tools would make, using credentials already
-  on your Mac.
+  on your Mac. Their responses are never written to a cache, on disk or in memory.
 - **Model price lists** — public [model price lists](pricing.md) about once an hour (from
   `raw.githubusercontent.com`, `models.dev`, and this project's GitHub Pages). These are plain downloads
   of public data and carry no usage, log, or account information.
