@@ -10,7 +10,7 @@ set -euo pipefail
 # Optional env:
 #   OPENUSAGE_BUILD       CFBundleVersion (monotonic). Default: git commit count.
 #   SPARKLE_PUBLIC_KEY    base64 EdDSA public key (SUPublicEDKey). Enables Sparkle when set.
-#   SPARKLE_FEED_URL      appcast URL. Default: https://manojkarthick.github.io/openusage/appcast.xml
+#   SPARKLE_FEED_URL      appcast URL. Default: https://quayframe.github.io/openusage/appcast.xml
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
@@ -22,7 +22,7 @@ BUNDLE_ID="com.robinebers.openusage"
 MIN_SYSTEM_VERSION="15.0"
 VERSION="$OPENUSAGE_VERSION"
 BUILD="${OPENUSAGE_BUILD:-$(git rev-list --count HEAD)}"
-FEED_URL="${SPARKLE_FEED_URL:-https://manojkarthick.github.io/openusage/appcast.xml}"
+FEED_URL="${SPARKLE_FEED_URL:-https://quayframe.github.io/openusage/appcast.xml}"
 SPARKLE_PUBLIC_KEY="${SPARKLE_PUBLIC_KEY:-}"
 DMG_NAME="$APP_NAME-$VERSION.dmg"
 

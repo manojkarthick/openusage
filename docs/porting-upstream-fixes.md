@@ -58,8 +58,8 @@ After adapting the code and unit tests:
 1. Merge the port to `v0.7` (squash; the PR title must be a Conventional Commit such as `fix(antigravity): …`).
 2. Run the **Release** workflow and follow it:
    ```sh
-   gh workflow run release.yml --repo manojkarthick/openusage -f channel=stable
-   gh run watch --repo manojkarthick/openusage
+   gh workflow run release.yml --repo quayframe/openusage -f channel=stable
+   gh run watch --repo quayframe/openusage
    ```
    It picks the next `0.7.x`, writes the changelog, tags, publishes the GitHub Release with the DMG, and bumps the casks in `manojkarthick/homebrew-tap` (`openusage` and `openusage@beta` for stable, only `openusage@beta` for beta).
 3. Upgrade on any Mac:

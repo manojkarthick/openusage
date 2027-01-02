@@ -99,7 +99,7 @@ struct HeaderView: View {
 
         Divider()
 
-        Link(destination: URL(string: "https://github.com/manojkarthick/openusage/issues/new/choose")!) {
+        Link(destination: URL(string: "https://github.com/quayframe/openusage/issues/new/choose")!) {
             Label("Report an Issue…", systemImage: "ladybug")
         }
 

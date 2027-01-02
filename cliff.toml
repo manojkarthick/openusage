@@ -2,7 +2,7 @@
 # Run locally: GITHUB_TOKEN=$(gh auth token) git cliff <prev_tag>..HEAD --tag v<version>
 
 [remote.github]
-owner = "manojkarthick"
+owner = "quayframe"
 repo = "openusage"
 
 [changelog]
@@ -18,10 +18,10 @@ body = """
 
 ### Changelog
 {% if previous.version -%}
-**Full Changelog**: [{{ previous.version }}...{{ version }}](https://github.com/manojkarthick/openusage/compare/{{ previous.version }}...{{ version }})
+**Full Changelog**: [{{ previous.version }}...{{ version }}](https://github.com/quayframe/openusage/compare/{{ previous.version }}...{{ version }})
 {% endif %}
 {% for commit in commits -%}
-- [{{ commit.id | truncate(length=7, end="") }}](https://github.com/manojkarthick/openusage/commit/{{ commit.id }}) {{ commit.raw_message | split(pat="\n") | first | trim }}\
+- [{{ commit.id | truncate(length=7, end="") }}](https://github.com/quayframe/openusage/commit/{{ commit.id }}) {{ commit.raw_message | split(pat="\n") | first | trim }}\
   {% if commit.remote.username %} by @{{ commit.remote.username }}{% else %} by {{ commit.author.name }}{% endif %}
 {% endfor %}
 """
@@ -36,7 +36,7 @@ tag_pattern = "v0\\.7\\.[0-9]+.*"
 sort_commits = "oldest"
 commit_preprocessors = [
   # Squash merges append "(#123)" to the title; turn it into a PR link.
-  { pattern = '(?m)\s*\(#([0-9]+)\)$', replace = " ([#${1}](https://github.com/manojkarthick/openusage/pull/${1}))" },
+  { pattern = '(?m)\s*\(#([0-9]+)\)$', replace = " ([#${1}](https://github.com/quayframe/openusage/pull/${1}))" },
 ]
 # The HTML comments order the sections; striptags removes them from the headings.
 commit_parsers = [
