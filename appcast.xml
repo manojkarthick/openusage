@@ -3,6 +3,39 @@
     <channel>
         <title>OpenUsage</title>
         <item>
+            <title>0.7.20-beta.3</title>
+            <pubDate>Sat, 02 Jan 2027 19:49:35 +0000</pubDate>
+            <sparkle:channel>beta</sparkle:channel>
+            <sparkle:version>691</sparkle:version>
+            <sparkle:shortVersionString>0.7.20-beta.3</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[## v0.7.20-beta.3
+
+### New Features
+- Read quotas via agy usage --json ([#17](https://github.com/quayframe/openusage/pull/17)) by @manojkarthick
+
+### Bug Fixes
+- Recognize Antigravity’s Gemini Helium and Neon names ([#15](https://github.com/quayframe/openusage/pull/15)) by @manojkarthick
+- Port upstream Sparkle, HTTP cache, Cursor, Claude and Codex fixes ([#16](https://github.com/quayframe/openusage/pull/16)) by @manojkarthick
+
+### Chores
+- Update repo to quayframe and run macOS jobs on Blacksmith ([#18](https://github.com/quayframe/openusage/pull/18)) by @manojkarthick
+
+---
+
+### Changelog
+**Full Changelog**: [v0.7.20-beta.2...v0.7.20-beta.3](https://github.com/quayframe/openusage/compare/v0.7.20-beta.2...v0.7.20-beta.3)
+
+- [d099205](https://github.com/quayframe/openusage/commit/d099205fdbf47723860ac36880a0204ab91d4a73) fix(pricing): recognize Antigravity’s Gemini Helium and Neon names ([#15](https://github.com/quayframe/openusage/pull/15)) by @manojkarthick
+- [11e378d](https://github.com/quayframe/openusage/commit/11e378d9c58dfabbbd2bad90fc23306eaa0462ec) feat(antigravity): read quotas via agy usage --json ([#17](https://github.com/quayframe/openusage/pull/17)) by @manojkarthick
+- [1db6eed](https://github.com/quayframe/openusage/commit/1db6eed828bb8527395ad3a1416a7d986f2423af) fix: port upstream Sparkle, HTTP cache, Cursor, Claude and Codex fixes ([#16](https://github.com/quayframe/openusage/pull/16)) by @manojkarthick
+- [e62fa44](https://github.com/quayframe/openusage/commit/e62fa44114b5276753a75c2dde152324497e268f) ci: update repo to quayframe and run macOS jobs on Blacksmith ([#18](https://github.com/quayframe/openusage/pull/18)) by @manojkarthick
+
+]]></description>
+            <enclosure url="https://github.com/quayframe/openusage/releases/download/v0.7.20-beta.3/OpenUsage-0.7.20-beta.3.dmg" length="10648641" type="application/octet-stream" sparkle:edSignature="ys0mYna1nShqabR/3oOFRy8Lubt28lZzDX5pnPMLxpcmaFMCCBgu0p999VjpEuGDiyVOFJe+ruo2ALqjsF2qCA=="/>
+        </item>
+        <item>
             <title>0.7.20-beta.2</title>
             <pubDate>Thu, 26 Nov 2026 01:48:36 +0000</pubDate>
             <sparkle:channel>beta</sparkle:channel>
