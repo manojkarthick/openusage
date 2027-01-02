@@ -23,7 +23,7 @@ For beta releases, install `manojkarthick/tap/openusage@beta` instead. It gets e
 
 If you already have an older `OpenUsage.app` in `/Applications`, pass `--force` to replace it. The cask also clears the macOS quarantine attribute automatically and links the `openusage` CLI to `/opt/homebrew/bin/openusage`.
 
-**Direct download:** grab the latest `arm64` DMG from the [releases page](https://github.com/manojkarthick/openusage/releases/latest), drag `OpenUsage.app` to `/Applications`, and clear the quarantine flag since builds are ad-hoc signed:
+**Direct download:** grab the latest `arm64` DMG from the [releases page](https://github.com/quayframe/openusage/releases/latest), drag `OpenUsage.app` to `/Applications`, and clear the quarantine flag since builds are ad-hoc signed:
 
 ```sh
 xattr -dr com.apple.quarantine /Applications/OpenUsage.app

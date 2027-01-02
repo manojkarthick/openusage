@@ -5,7 +5,7 @@ description: Ship a release of this OpenUsage fork (Swift menu-bar app) by dispa
 
 # Release Swift
 
-This fork releases from the `v0.7` branch of `manojkarthick/openusage` through one manually dispatched workflow. Nothing is tagged, uploaded, or pushed to the tap by hand.
+This fork releases from the `v0.7` branch of `quayframe/openusage` through one manually dispatched workflow. Nothing is tagged, uploaded, or pushed to the tap by hand.
 
 | File | Role |
 |---|---|
@@ -35,11 +35,11 @@ Betas update only the `openusage@beta` cask. Stables update both `openusage` and
 2. Show the owner the version and preview. **Wait for explicit approval.** Fix wording by editing the PR titles' commits before releasing — or edit the GitHub Release notes and `CHANGELOG.md` afterwards.
 3. Dispatch and watch:
    ```sh
-   gh workflow run release.yml -R manojkarthick/openusage -f channel=stable   # or beta
-   gh run watch -R manojkarthick/openusage $(gh run list -R manojkarthick/openusage -w Release -L 1 --json databaseId -q '.[0].databaseId')
+   gh workflow run release.yml -R quayframe/openusage -f channel=stable   # or beta
+   gh run watch -R quayframe/openusage $(gh run list -R quayframe/openusage -w Release -L 1 --json databaseId -q '.[0].databaseId')
    ```
 
-The run commits `docs: changelog for v<version>` to `v0.7`, tags it, publishes the GitHub Release with the notes, builds and attaches `OpenUsage-<version>.dmg`, signs the DMG with Sparkle's EdDSA key and updates `appcast.xml` on `gh-pages` (`https://manojkarthick.github.io/openusage/appcast.xml`, keeping stable on the default channel and beta on `<sparkle:channel>beta</sparkle:channel>`), verifies the release (not a draft, correct pre-release flag, DMG attached, notes non-empty), and pushes the `version`/`sha256` bump to `Casks/openusage@beta.rb` (and, for stable, `Casks/openusage.rb`) in `manojkarthick/homebrew-tap`.
+The run commits `docs: changelog for v<version>` to `v0.7`, tags it, publishes the GitHub Release with the notes, builds and attaches `OpenUsage-<version>.dmg`, signs the DMG with Sparkle's EdDSA key and updates `appcast.xml` on `gh-pages` (`https://quayframe.github.io/openusage/appcast.xml`, keeping stable on the default channel and beta on `<sparkle:channel>beta</sparkle:channel>`), verifies the release (not a draft, correct pre-release flag, DMG attached, notes non-empty), and pushes the `version`/`sha256` bump to `Casks/openusage@beta.rb` (and, for stable, `Casks/openusage.rb`) in `manojkarthick/homebrew-tap`.
 
 ## When a run fails
 
