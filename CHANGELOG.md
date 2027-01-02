@@ -1,5 +1,27 @@
 # Changelog
 
+## v0.7.20-beta.3
+
+### New Features
+- Read quotas via agy usage --json ([#17](https://github.com/quayframe/openusage/pull/17)) by @manojkarthick
+
+### Bug Fixes
+- Recognize Antigravity’s Gemini Helium and Neon names ([#15](https://github.com/quayframe/openusage/pull/15)) by @manojkarthick
+- Port upstream Sparkle, HTTP cache, Cursor, Claude and Codex fixes ([#16](https://github.com/quayframe/openusage/pull/16)) by @manojkarthick
+
+### Chores
+- Update repo to quayframe and run macOS jobs on Blacksmith ([#18](https://github.com/quayframe/openusage/pull/18)) by @manojkarthick
+
+---
+
+### Changelog
+**Full Changelog**: [v0.7.20-beta.2...v0.7.20-beta.3](https://github.com/quayframe/openusage/compare/v0.7.20-beta.2...v0.7.20-beta.3)
+
+- [d099205](https://github.com/quayframe/openusage/commit/d099205fdbf47723860ac36880a0204ab91d4a73) fix(pricing): recognize Antigravity’s Gemini Helium and Neon names ([#15](https://github.com/quayframe/openusage/pull/15)) by @manojkarthick
+- [11e378d](https://github.com/quayframe/openusage/commit/11e378d9c58dfabbbd2bad90fc23306eaa0462ec) feat(antigravity): read quotas via agy usage --json ([#17](https://github.com/quayframe/openusage/pull/17)) by @manojkarthick
+- [1db6eed](https://github.com/quayframe/openusage/commit/1db6eed828bb8527395ad3a1416a7d986f2423af) fix: port upstream Sparkle, HTTP cache, Cursor, Claude and Codex fixes ([#16](https://github.com/quayframe/openusage/pull/16)) by @manojkarthick
+- [e62fa44](https://github.com/quayframe/openusage/commit/e62fa44114b5276753a75c2dde152324497e268f) ci: update repo to quayframe and run macOS jobs on Blacksmith ([#18](https://github.com/quayframe/openusage/pull/18)) by @manojkarthick
+
 ## v0.7.20-beta.2
 
 ### Chores
